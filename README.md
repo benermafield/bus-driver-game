@@ -22,7 +22,8 @@ There is no build step and there are no dependencies, but ES modules need a web 
 
     npm start        # then open http://localhost:8080
 
-Any static host works, including GitHub Pages.
+Any static host works. Every push to `main` runs the tests and, if they pass, deploys to GitHub Pages
+(`.github/workflows/pages.yml`).
 
 ## Code
 
