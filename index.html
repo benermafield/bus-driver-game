@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bus Driver</title>
+<meta name="claude:search" content="A 3D bus driving game for phones, played in the browser. You sit in the cab and use a speed lever, a direction slider and door buttons to drive a city bus route, pull in at stops and pick up passengers. Colourful low-poly city, red dashboard. A casual driving simulator.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#a51c2a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='3' width='24' height='23' rx='5' fill='%23c8202f'/%3E%3Crect x='7' y='8' width='18' height='9' rx='2' fill='%23bfe3ee'/%3E%3Ccircle cx='10' cy='21.5' r='2' fill='%23fff3df'/%3E%3Ccircle cx='22' cy='21.5' r='2' fill='%23fff3df'/%3E%3Cpath d='M7 26h5v4H7zM20 26h5v4h-5z' fill='%23222'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="cab">
+  <section id="window" aria-label="View through the windscreen">
+    <canvas id="view"></canvas>
+    <svg id="wipers" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M95 60 L215 42 M250 60 L370 42" /><path class="blade" d="M110 50 L238 33 M265 50 L392 33" />
+    </svg>
+    <div id="toast" role="status"></div>
+    <button id="menu" aria-label="Pause">
+      <svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+    </button>
+    <button id="recover" hidden>Back to the road</button>
+  </section>
+
+  <section id="screen" aria-label="Directions">
+    <div id="sign"><svg viewBox="0 0 64 64" aria-hidden="true"><g id="arrow"></g></svg></div>
+    <div id="words"><strong id="now"></strong><span id="next"></span><span id="tally"></span></div>
+    <canvas id="map" width="176" height="176" aria-hidden="true"></canvas>
+  </section>
+
+  <section id="controls">
+    <div id="lever">
+      <div class="track" id="speed" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Speed" aria-valuemin="0">
+        <div class="ticks"></div><div class="actual"></div><div class="handle"><i></i></div>
+      </div>
+      <output id="speedo"></output>
+    </div>
+    <div id="wheelbox">
+      <svg id="wheel" viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="86" class="rim"/><circle cx="100" cy="100" r="86" class="grip"/>
+        <path class="spoke" d="M22 92 Q100 74 178 92 M100 100 V180"/>
+        <circle cx="100" cy="100" r="30" class="hub"/>
+        <path class="mark" d="M100 6 V22"/>
+        <g class="badge"><rect x="84" y="84" width="32" height="28" rx="6"/><rect class="pane" x="88" y="89" width="24" height="10" rx="2"/><circle class="pane" cx="91" cy="106" r="2.5"/><circle class="pane" cx="109" cy="106" r="2.5"/></g>
+      </svg>
+    </div>
+    <div id="buttons">
+      <button id="open"><svg viewBox="0 0 32 32"><path d="M4 5h7v22H4zM21 5h7v22h-7z"/><path class="line" d="M16 16h-3m0 0 2-2m-2 2 2 2M16 16h3m0 0-2-2m2 2-2 2"/></svg>Open</button>
+      <button id="close"><svg viewBox="0 0 32 32"><path d="M8 5h7.5v22H8zM16.5 5H24v22h-7.5z"/><path class="line" d="M2 16h4m0 0-2-2m2 2-2 2M30 16h-4m0 0 2-2m-2 2 2 2"/></svg>Close</button>
+      <button id="horn"><svg viewBox="0 0 32 32"><path d="M4 13h6l12-7v20l-12-7H4z"/><path class="line" d="M25 11q4 5 0 10"/></svg>Horn</button>
+    </div>
+    <div id="steering">
+      <div class="track" id="steer" role="slider" tabindex="0" aria-label="Direction" aria-valuemin="-100" aria-valuemax="100">
+        <svg class="ends" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg><div class="notch"></div>
+        <svg class="ends" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg><div class="handle"><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="panel" aria-live="polite">
+    <div id="card">
+      <h1 id="title">Bus Driver</h1>
+      <p id="lead">Follow the blue arrows, pull in at each stop and pick up your passengers.</p>
+      <div id="stars" hidden></div>
+      <dl id="results" hidden></dl>
+      <button id="go">Start driving</button>
+      <div id="options">
+        <fieldset><legend>Drive on the</legend>
+          <label><input type="radio" name="side" value="-1"><span>Left</span></label><label><input type="radio" name="side" value="1"><span>Right</span></label>
+        </fieldset>
+        <label class="check"><input type="checkbox" id="spring"><span>Steering returns to centre when I let go</span></label>
+        <label class="check"><input type="checkbox" id="sound"><span>Sound</span></label>
+      </div>
+    </div>
+  </section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
